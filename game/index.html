@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>烛井 · 双曜 / Twin Suns</title>
+<link rel="stylesheet" href="dungeon.css"></head>
+<body><main>
+<header>
+ <div class="brand"><canvas width="47" height="49" id="sigil" aria-hidden="true"></canvas><b>烛井·双曜</b><small>TWIN SUNS　/　专家</small></div>
+ <div class="headtools"><button id="replays">回放</button><button id="guide">玩法 <kbd>?</kbd></button><button id="seed">种子 <span>2191</span> ↗</button><button id="new">新旅程</button></div>
+</header>
+<div id="board">
+ <section class="world">
+  <div class="where"><span class="chapter"><em id="layer">01</em><b id="area">苔石回廊</b></span><span class="progress"><i></i><i></i><i></i><i></i><i></i></span><span id="pulse">脉冲 6</span><span class="count">回合 <b id="turn">000</b></span></div>
+  <div class="frame">
+   <canvas width="928" height="608" tabindex="0" id="map" aria-label="烛井。方向键移动，撞击敌人攻击。F 焰环，Q 治疗，空格等待。B 格挡，C 补给。收齐日月双印，前往阶梯。"></canvas>
+   <span class="orn a"></span><span class="orn b"></span><span class="orn c"></span><span class="orn d"></span>
+  </div>
+  <div class="foot"><div><kbd>WASD</kbd> 移动或近战　<kbd>空格</kbd> 等待</div><strong id="hover">点击地砖可沿途行走</strong></div>
+ </section>
+ <aside>
+  <div class="character"><canvas id="portrait" width="78" height="82"></canvas><div><h2>提灯人</h2><span id="power"></span></div><div class="purse"><span>◆</span> <b id="gold">0</b></div></div>
+  <div class="meter"><span>生命</span><b id="life"></b></div><div id="hp" class="bar"></div>
+  <div class="meter"><span>灯油</span><b id="fuel"></b></div><div id="oil" class="bar"></div>
+  <div class="mission"><canvas id="relic" width="40" height="44"></canvas><div><small>本层目标</small><strong id="goal"></strong></div></div>
+  <div id="state"><b id="sun">日</b><b id="moon">月</b><span id="daily"></span></div>
+  <div class="actions">
+   <button data-act="F"><canvas id="flash" width="34" height="34"></canvas><span><b>焰环</b><small>耗 4 灯油</small></span><kbd>F</kbd></button>
+   <button data-act="Q"><canvas id="heal" width="34" height="34"></canvas><span><b>药剂 ×<i id="dose">2</i></b><small>恢复 8 生命</small></span><kbd>Q</kbd></button>
+   <button data-act="B"><canvas id="shield" width="34" height="34"></canvas><span><b>格挡</b><small id="deflect"></small></span><kbd>B</kbd></button>
+   <button data-act="C"><canvas id="camp" width="34" height="34"></canvas><span><b>补给</b><small id="supply">耗 32 古币</small></span><kbd>C</kbd></button>
+  </div>
+  <div class="pad"><button data-act="L" aria-label="向左">←</button><button data-act="U" aria-label="向上">↑</button><button data-act="D" aria-label="向下">↓</button><button data-act="R" aria-label="向右">→</button><button data-act=".">等待</button></div>
+  <div class="journal"><h3>行迹</h3><ol id="log"></ol></div>
+  <div class="rank"><span>击败 <b id="defeated">00</b></span><span>挡下 <b id="blocks">0</b></span><span>双印 <b id="seals">0 / 10</b></span></div>
+ </aside>
+</div>
+<div id="theatre" hidden><select id="route" aria-label="选择记录"></select><button id="play">播放</button><input id="scrub" aria-label="回放进度" type="range" min="0" value="0"><span id="stepNo"></span><button id="next">单步</button><button id="prev">上一步</button><button id="finish">看终局</button><button id="return">返回游戏</button></div>
+<div id="helpbar"><span id="stats"></span><button id="share">输入和导出挑战码</button></div>
+<dialog id="pop"><div class="modal"><small id="eyebrow"></small><h1 id="title"></h1><div id="copy"></div><div id="options"></div></div></dialog>
+</main>
+<script src="engine.js"></script>
+<script src="atlas.js"></script>
+<script src="evidence.js"></script>
+<script src="ui.js"></script></body></html>

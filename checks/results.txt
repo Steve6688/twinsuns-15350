@@ -1,0 +1,24 @@
+OK T1 isolated Canvas starter agrees with sample 2191
+OK T1 local scripts and keyboard, touch, input viewer
+OK T2 10,000 floors for seeds 0..1999 / connectivity & occupancy
+OK T2 repeatable generation and no walking through the border
+OK T2 ray occlusion, old exploration and lamp range
+OK T3 bump attack holds position, killing blow and rewards
+OK T3 seer lock dodged, pike line ends at wall
+OK T3 one shield absorbs two attackers, reuse on the fifth subsequent turn
+OK T4 one-use spikes and sixth-turn pulse through shield
+OK T4 light consumes oil, darkness persists, corrosion starts at 105
+OK T4 flash interrupts pending attacks, two skipped phases, potion clamps
+OK T5 camp supplies cost 32 coins once per floor
+OK T5 sun alone cannot open the stair, moon enables it
+OK T5 four relic outcomes; transition does not spend a turn
+OK T6 warden stays locked; second form clears stun and paints a cross
+OK T6 seed 2191 boss phase transition, boss death and final ascent
+OK T7 victory and defeat freeze the expedition, clean restart
+OK T7 malformed or impossible challenge codes rejected; round trip retained
+OK T8 exact action arrays regenerated without result injection
+OK T8 route 1 / won / turn 346
+OK T8 route 2 / won / turn 348
+OK T8 route 3 / dead / turn 291
+OK T8 64 new campaigns / two policies / CSV comparison
+PASS 23/23

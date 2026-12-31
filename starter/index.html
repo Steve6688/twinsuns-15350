@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>烛井 · 双曜 / 起始工程</title>
+<style>
+body{color:#f4e4c6;background:#09171b;max-width:870px;margin:3vh auto;padding:0 12px;font:15px system-ui}canvas{display:block;width:100%;image-rendering:pixelated}button{font:17px system-ui;margin:8px 3px 0 0;padding:6px 14px;color:#181716;background:#f3c168;border:0}output{color:#8aeacb}
+</style>
+<h2>烛井 · 双曜　/　起始工程</h2>
+<p>用方向键移动。金色是日印，浅蓝色是月印，青色是阶梯。只提供首层的空地图样本和移动示例。</p>
+<canvas id="grid" width="870" height="570"></canvas>
+<button data-k="L">←</button><button data-k="U">↑</button><button data-k="D">↓</button><button data-k="R">→</button><button data-k="0">复位</button>
+<output id="pos"></output>
+<script>
+'use strict';
+const example=[
+'00000000000000000000000000000','00000000000000000000000000000',
+'00000000001111111000000000000','00000000001111111001111100000',
+'00111110001111111111111100000','00111110001111111001111100000',
+'00111111111111111001111100000','00111110000000000001111100000',
+'00111110000000000000001000000','00001000000000000000001000000',
+'00001000000000000001111111000','01111111000001111101111111000',
+'01111111000001111101111111000','01111111111111111101111111000',
+'01111111000001111111111111000','01111111000001111100000000000',
+'00000000000001111100000000000','00000000000001111100000000000',
+'00000000000000000000000000000'];
+const state={p:178},tiles=example.join(''),dir={L:-1,R:1,U:-29,D:29};
+const c=document.getElementById('grid').getContext('2d');
+function square(p,size,color){
+ const m=(30-size)/2;c.fillStyle=color;c.fillRect(p%29*30+m,Math.floor(p/29)*30+m,size,size);
+}
+function draw(){
+ c.fillStyle='#101b2a';c.fillRect(0,0,870,570);
+ for(let i=0;i<tiles.length;i++)square(i,28,tiles[i]==='1'?'#325157':'#182535');
+ for(let [id,color] of [[166,'#ffcf5d'],[421,'#9ae5ff'],[370,'#4ad8ae']])square(id,20,color);
+ square(state.p,14,'#ff8064');
+ document.getElementById('pos').value='　种子 2191　·　位置 ('+state.p%29+', '+Math.floor(state.p/29)+')';
+}
+function step(k){
+ if(k==='0')state.p=178;
+ else if(tiles[state.p+dir[k]]==='1')state.p+=dir[k];
+ draw();
+}
+for(let b of document.querySelectorAll('button'))b.onclick=()=>step(b.dataset.k);
+window.onkeydown=e=>{const k=({ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R'})[e.key];if(k){e.preventDefault();step(k);}};
+draw();
+</script>
+</html>
